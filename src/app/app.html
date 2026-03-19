@@ -1,0 +1,118 @@
+<div class="page-wrapper">
+  <!-- Background animated particles -->
+  <div class="bg-particles">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <svg width="32" height="32" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="128,8 236,68 236,188 128,248 20,188 20,68" fill="url(#angularGrad)" />
+        <polygon points="128,8 128,248 20,188 20,68" fill="rgba(0,0,0,0.12)" />
+        <polygon points="128,44 204,168 52,168" fill="white" fill-opacity="0.95" />
+        <polygon points="128,44 80,168 52,168" fill="white" fill-opacity="0.6" />
+        <defs>
+          <linearGradient id="angularGrad" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#dd0031"/>
+            <stop offset="100%" stop-color="#c3002f"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span>AngularApp</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active">Home</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Angular v{{ angularVersion }}
+      </div>
+
+      <h1 class="hero-title">
+        Hello, <span class="gradient-text">World!</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Bem-vindo ao seu novo projeto Angular. Moderno, rápido e pronto para escalar.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" (click)="onGetStarted()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          Começar agora
+        </button>
+        <button class="btn btn-outline" (click)="onLearnMore()">
+          Saiba mais
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat" *ngFor="let stat of stats">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="card-3d">
+        <div class="card-inner">
+          <div class="code-block">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="code-title">app.ts</span>
+            </div>
+            <pre class="code-content" [innerHTML]="codeSnippet"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-badge badge-ts">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h18v18H3V3zm10.71 14.29a2.5 2.5 0 0 0 3.54 0 2.5 2.5 0 0 0 0-3.54l-1.06-1.06-1.42 1.42.71.7a.5.5 0 0 1-.7.71l-.71-.7-1.42 1.41a2.5 2.5 0 0 0 1.06 1.06zM10 14h-1v-2h1a1 1 0 0 0 0-2H8a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2a1 1 0 0 0 0-2z"/></svg>
+        TypeScript
+      </div>
+      <div class="floating-badge badge-scss">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+        SCSS
+      </div>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2 class="section-title">Por que Angular?</h2>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon" [innerHTML]="feature.icon"></div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast notification -->
+  <div class="toast" [class.show]="showToast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+    </svg>
+    {{ toastMessage }}
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Feito com ❤️ usando <strong>Angular</strong> · {{ currentYear }}</p>
+  </footer>
+</div>
